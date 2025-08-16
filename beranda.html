@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>search bar/family</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px 40px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 50px;
+      gap: 10px;
+    }
+    input[type="text"] {
+      padding: 12px;
+      font-size: 16px;
+      width: 320px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      transition: border-color 0.3s;
+    }
+    input[type="text"]:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    section.product {
+      max-width: 700px;
+      margin: 0 auto 50px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    section.product h2 {
+      margin-top: 0;
+      color: #007bff;
+    }
+    section.product p {
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Daftar nama keluarga</h1>
+    <p>Ketikan sesuai namanya</p>
+  </header>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Cari nama " />
+    <button onclick="handleSearch()">Cari</button>
+  </div>
+
+  <section id="munzir" class="product">
+    <h2>munzir</h2>
+    <p>munzir adalah orang yang baik</p>
+  </section>
+
+  <section id="arief" class="product">
+    <h2>arief</h2>
+    <p>arief adalah anak yang jujur</p>
+  </section>
+
+  <section id="basyir" class="product">
+    <h2>basyir</h2>
+    <p>basyir adalah anak tidak sopan</p>
+  </section>
+
+  <section id="mutia" class="product">
+    <h2>mutia</h2>
+    <p>mutia adalah anak yang rajin ibadah.</p>
+    </section>
+
+  <section id="audric" class="product">
+    <h2>audric</h2>
+    <p>audric adalah anak rajin menabung</p>
+  </section>
+
+  <section id="hayatur ridha" class="product">
+    <h2>hayatur ridha</h2>
+    <p>hayatur ridha adalah anak yang setiap hari belajar</p>
+  </section>
+
+  <section id="asep" class="product">
+    <h2>asep</h2>
+    <p>asep adalah anak yang jahat</p>
+  </section>
+
+  <section id="udin" class="product">
+    <h2>udin</h2>
+    <p>udin adalah anak yang berbakti kepada orang tua</p>
+  </section>
+
+  <script>
+    const mapToId = {
+      "munzir": "munzir",
+      "arief": "arief",
+      "basyir": "basyir",
+      "mutia": "mutia",
+      "audric": "audric",
+      "hayatur ridha": "hayatur ridha",
+      "asep": "asep",
+      "udin": "udin"
+    };
+
+    function handleSearch() {
+      const input = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (input === "") {
+        alert("Silakan masukkan kata kunci.");
+        return;
+      }
+
+      if (mapToId[input]) {
+        const targetId = mapToId[input];
+        const element = document.getElementById(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+          element.style.backgroundColor = "#fffbcc";
+          setTimeout(() => {
+            element.style.backgroundColor = "white";
+          }, 1500);
+        }
+      } else {
+        alert("Produk tidak ditemukan.");
+      }
+
+      document.getElementById("searchInput").value = "";
+    }
+
+    document.getElementById("searchInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        handleSearch();
+      }
+    });
+  </script>
+
+</body>
+</html>

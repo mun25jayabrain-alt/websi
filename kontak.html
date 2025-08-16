@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Website Munzir</title>
+
+  <!-- Font Awesome CDN untuk ikon sosial media -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: royalblue;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      max-width: 600px;
+      padding: 0 20px;
+    }
+
+    /* Sosial media links */
+    .social-links {
+      margin: 20px 0;
+    }
+
+    .social-links a {
+      color: #333;
+      font-size: 36px;
+      margin: 0 15px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .social-links a:hover {
+      color: white;
+    }
+
+    /* Tombol balik */
+    .back-button {
+      background-color: #e74c3c;
+      color: white;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+
+    .back-button:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ini kontak web kami<br>hubungi aja kalo ada kendala</h1>
+
+  <div class="social-links">
+    <a href="https://www.instagram.com/_zirr_16" target="_blank" title="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.facebook.com" target="_blank" title="Facebook">
+      <i class="fab fa-facebook"></i>
+    </a>
+    <a href="https://www.tiktok.com" target="_blank" title="TikTok">
+      <i class="fab fa-tiktok"></i>
+    </a>
+    <a href="https://www.wa.me/081265008175" target="_blank" title="whatsapp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+
+  </div>
+
+  <button class="back-button" onclick="goBack()">Balik</button>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+
+</body>
+</html>
